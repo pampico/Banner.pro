@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Banner Pro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+        * { margin:0; padding:0; box-sizing:border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f1f;
+            color: #f0f0f0;
+            font-size: 14px;
+            padding: 12px;
+        }
+        
+        .container {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        
+        header { text-align:center; margin-bottom: 20px; }
+        h1 {
+            font-size: 2.1rem;
+            background: linear-gradient(90deg, #ff4da6, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { font-size: 1rem; color: #aaa; }
+
+        .top-nichos {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .nicho-btn {
+            padding: 12px 22px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .nicho-btn.active {
+            background: linear-gradient(90deg, #ff4da6, #ffaa00);
+            color: #000;
+        }
+        .nicho-btn:not(.active) {
+            background: #2a2a3a;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.25rem;
+            margin: 20px 0 18px;
+            color: #ddd;
+        }
+
+        .prompt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .prompt-card {
+            background: #2a2a3a;
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .prompt-card.active {
+            border: 2px solid #ff4da6;
+            background: #3a2a4a;
+        }
+        .prompt-icon { font-size: 2.4rem; margin-bottom: 8px; }
+        .prompt-name { font-size: 1rem; font-weight: 600; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 25px 0 20px;
+        }
+        
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #ffcc66;
+        }
+        
+        input, select {
+            background: #2a2a3a;
+            border: 1px solid #555;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1rem;
+            color: white;
+            width: 100%;
+        }
+
+        .generate-btn {
+            background: linear-gradient(90deg, #ff4da6, #ffaa00);
+            color: #000;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 16px;
+            border: none;
+            border-radius: 9999px;
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .prompt-area {
+            margin-top: 20px;
+            background: #1a1a2e;
+            border-radius: 18px;
+            padding: 18px;
+            display: none;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            background: #111;
+            border: 1px solid #444;
+            padding: 14px;
+            border-radius: 12px;
+            color: #eee;
+            font-size: 0.92rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        
+        .copy-btn, .clear-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        
+        .copy-btn { background: #22ff99; color: #000; }
+        .clear-btn { background: #ff4d6b; color: white; }
+
+        .footer-links {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            background: #2a2a3a;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Banner Pro</h1>
+            <p class="subtitle">Gerador de banners profissionais</p>
+        </header>
+
+        <div class="top-nichos">
+            <button onclick="selecionarNicho('vendas')" id="btnVendas" class="nicho-btn active">💰 VENDAS</button>
+            <button onclick="selecionarNicho('beleza')" id="btnBeleza" class="nicho-btn">💇‍♀️ BELEZA</button>
+            <button onclick="selecionarNicho('alimentacao')" id="btnAlimentacao" class="nicho-btn">🍔 ALIMENTAÇÃO</button>
+        </div>
+
+        <div class="section-title">Escolha o tipo de prompt</div>
+        <div class="prompt-grid" id="promptGrid"></div>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label>Tipo de Estabelecimento</label>
+                <input type="text" id="tipo" value="Mercadinho">
+            </div>
+            <div class="input-group">
+                <label>Nome do Produto / Serviço</label>
+                <input type="text" id="produto" value="Arroz Integral 5kg">
+            </div>
+            <div class="input-group">
+                <label>Promoção / Oferta</label>
+                <input type="text" id="oferta" value="Apenas R$ 18,90">
+            </div>
+            <div class="input-group">
+                <label>Sugestão / Texto Extra</label>
+                <input type="text" id="textoExtra" placeholder="Ex: Válido até 15/04 • Leve 2 pague 1">
+            </div>
+            <div class="input-group">
+                <label>WhatsApp</label>
+                <input type="text" id="whatsapp" value="(85) 98765-4321">
+            </div>
+            <div class="input-group">
+                <label>Instagram (@)</label>
+                <input type="text" id="instagram" value="@supereconomico">
+            </div>
+            <div class="input-group">
+                <label>Formato</label>
+                <select id="formato">
+                    <option value="9:16 (Stories)" selected>9:16 - Stories</option>
+                    <option value="1:1">1:1 - Quadrado</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="gerarPrompt()" class="generate-btn">
+            🚀 GERAR PROMPT
+        </button>
+
+        <div id="promptContainer" class="prompt-area">
+            <textarea id="promptOutput" readonly></textarea>
+            <div class="action-buttons">
+                <button onclick="copiarPrompt()" class="copy-btn">📋 Copiar</button>
+                <button onclick="limparTudo()" class="clear-btn">🔄 Novo</button>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#" onclick="openExternal('https://labs.google/fx/tools/flow')">🌊 Flow IA</a>
+            <a href="#" onclick="openExternal('https://chatgpt.com/?model=gpt-4o')">💬 ChatGPT</a>
+            <a href="#" onclick="openExternal('https://copilot.microsoft.com')">🪄 Copilot</a>
+        </div>
+    </div>
+
+    <script>
+        let nichoAtual = "vendas";
+
+        // ====================== 10 PROMPTS DE VENDAS ======================
+        const templatesVendas = {
+            super: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"SUPER OFERTA IMPERDÍVEL"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            relampago: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"OFERTA RELÂMPAGO - SÓ HOJE!"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            queima: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"QUEIMA DE ESTOQUE!"
+"{produto}"
+"APENAS {oferta} - ATÉ 80% OFF"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            ultimas: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"ÚLTIMAS UNIDADES!"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            combo: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"COMBO IMPERDÍVEL"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            frete: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"FRETE GRÁTIS"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            mega: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"MEGA DESCONTO"
+"{produto}"
+"APENAS {oferta} - ATÉ 70% OFF"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            lancamento: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"LANÇAMENTO ESPECIAL"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            exclusivo: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"DESCONTO EXCLUSIVO"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            fimmes: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"PROMOÇÃO FIM DE MÊS"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Corre que tá acabando!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`
+        };
+
+        // ====================== 5 PROMPTS DE BELEZA ======================
+        const templatesBeleza = {
+            corte: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"PROMOÇÃO CORTE DE CABELO"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Agende já o seu horário!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de salão premium
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar agendamentos`,
+
+            sobrancelha: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"DESIGN DE SOBRANCELHA"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Agende já!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de salão premium
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar agendamentos`,
+
+            barba: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"BARBA + CABELO"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Agende já!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de salão premium
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar agendamentos`,
+
+            manicure: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"MANICURE + PEDICURE"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Agende já!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de salão premium
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar agendamentos`,
+
+            agendamento: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"AGENDE SEU HORÁRIO"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Vagas limitadas!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de salão premium
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar agendamentos`
+        };
+
+        // ====================== 5 PROMPTS DE ALIMENTAÇÃO ======================
+        const templatesAlimentacao = {
+            espetaria: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"ESPETINHOS NA BRASA"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Venha saborear!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            hamburguer: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"HAMBÚRGUER ARTESANAL"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Venha provar o melhor!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            lanchonete: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"LANCHE RÁPIDO"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Venha matar a fome!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            pizza: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"PIZZA NA BRASA"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Peça agora!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`,
+
+            suco: `Crie uma imagem promocional profissional para redes sociais (9:16 (Stories)), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"SUCOS NATURAIS"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "Refresque-se!"
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de grande loja
+
+🔹 OBJETIVO: Chamar atenção imediata e gerar vendas`
+        };
+
+        const promptConfig = {
+            vendas: [
+                {id: "super", icon: "🔥", nome: "Super Oferta"},
+                {id: "relampago", icon: "⚡", nome: "Oferta Relâmpago"},
+                {id: "queima", icon: "💥", nome: "Queima de Estoque"},
+                {id: "ultimas", icon: "⏰", nome: "Últimas Unidades"},
+                {id: "combo", icon: "🎁", nome: "Combo Imperdível"},
+                {id: "frete", icon: "🚚", nome: "Frete Grátis"},
+                {id: "mega", icon: "💰", nome: "Mega Desconto"},
+                {id: "lancamento", icon: "🌟", nome: "Lançamento Especial"},
+                {id: "exclusivo", icon: "⭐", nome: "Desconto Exclusivo"},
+                {id: "fimmes", icon: "📆", nome: "Promoção Fim de Mês"}
+            ],
+            beleza: [
+                {id: "corte", icon: "✂️", nome: "Promoção Corte de Cabelo"},
+                {id: "sobrancelha", icon: "👁️", nome: "Design de Sobrancelha"},
+                {id: "barba", icon: "🧔", nome: "Barba + Cabelo"},
+                {id: "manicure", icon: "💅", nome: "Manicure + Pedicure"},
+                {id: "agendamento", icon: "📅", nome: "Agendar Horário"}
+            ],
+            alimentacao: [
+                {id: "espetaria", icon: "🍢", nome: "Espetinho"},
+                {id: "hamburguer", icon: "🍔", nome: "Hambúrguer"},
+                {id: "lanchonete", icon: "🍟", nome: "Lanche"},
+                {id: "pizza", icon: "🍕", nome: "Pizza"},
+                {id: "suco", icon: "🥤", nome: "Suco"}
+            ]
+        };
+
+        function selecionarNicho(nicho) {
+            nichoAtual = nicho;
+            document.getElementById('btnVendas').classList.toggle('active', nicho === 'vendas');
+            document.getElementById('btnBeleza').classList.toggle('active', nicho === 'beleza');
+            document.getElementById('btnAlimentacao').classList.toggle('active', nicho === 'alimentacao');
+            renderPromptCards();
+        }
+
+        function renderPromptCards() {
+            const grid = document.getElementById('promptGrid');
+            grid.innerHTML = '';
+
+            promptConfig[nichoAtual].forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `prompt-card ${index === 0 ? 'active' : ''}`;
+                card.innerHTML = `
+                    <div class="prompt-icon">${item.icon}</div>
+                    <div class="prompt-name">${item.nome}</div>
+                `;
+                card.onclick = () => {
+                    document.querySelectorAll('.prompt-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function gerarPrompt() {
+            const tipo = document.getElementById('tipo').value.trim() || "Estabelecimento";
+            const produto = document.getElementById('produto').value.trim() || "Produto";
+            const oferta = document.getElementById('oferta').value.trim() || "Oferta";
+            const textoExtra = document.getElementById('textoExtra').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const instagram = document.getElementById('instagram').value.trim();
+            const formato = document.getElementById('formato').value;
+
+            let templatesAtual = nichoAtual === 'vendas' ? templatesVendas : nichoAtual === 'beleza' ? templatesBeleza : templatesAlimentacao;
+
+            const activeCard = document.querySelector('.prompt-card.active');
+            let tipoPrompt = nichoAtual === 'vendas' ? "super" : nichoAtual === 'beleza' ? "corte" : "espetaria";
+            if (activeCard) {
+                const nome = activeCard.querySelector('.prompt-name').textContent.toLowerCase();
+                tipoPrompt = Object.keys(templatesAtual).find(key => nome.includes(key)) || tipoPrompt;
+            }
+
+            let promptBase = templatesAtual[tipoPrompt];
+
+            promptBase = promptBase
+                .replace("{tipo}", tipo)
+                .replace(/\{produto\}/g, produto)
+                .replace(/\{oferta\}/g, oferta)
+                .replace("{whatsapp}", whatsapp)
+                .replace("{instagram}", instagram)
+                .replace("{formato}", formato);
+
+            if (textoExtra) {
+                promptBase += `\n\n🔹 SUGESTÃO / TEXTO EXTRA:\n${textoExtra}`;
+            }
+
+            document.getElementById('promptOutput').value = promptBase;
+            document.getElementById('promptContainer').style.display = 'block';
+        }
+
+        function copiarPrompt() {
+            const ta = document.getElementById('promptOutput');
+            ta.select();
+            document.execCommand('copy');
+            alert('✅ Prompt copiado!');
+        }
+
+        function limparTudo() {
+            document.getElementById('promptContainer').style.display = 'none';
+        }
+
+        function openExternal(url) {
+            window.open(url, '_system');
+        }
+
+        window.onload = () => {
+            renderPromptCards();
+        };
+    </script>
+</body>
+</html>
